@@ -1,0 +1,15 @@
+Source: GovInfo annual Code of Federal Regulations PDFs
+Downloaded: 2026-07-07
+Title: 49 CFR, Transportation
+Edition: 2024 annual CFR package volumes 1-9, revised as of October 1, 2024
+URLs:
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol1/pdf/CFR-2024-title49-vol1.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol2/pdf/CFR-2024-title49-vol2.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol3/pdf/CFR-2024-title49-vol3.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol4/pdf/CFR-2024-title49-vol4.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol5/pdf/CFR-2024-title49-vol5.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol6/pdf/CFR-2024-title49-vol6.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol7/pdf/CFR-2024-title49-vol7.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol8/pdf/CFR-2024-title49-vol8.pdf
+- https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol9/pdf/CFR-2024-title49-vol9.pdf
+Notes: GovInfo PDF packages are official annual CFR publication files. Title 49 is revised annually as of October 1. These PDFs provide stable offline documents for local search.

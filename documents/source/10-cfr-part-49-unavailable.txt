@@ -1,0 +1,26 @@
+10 CFR Part 49 was requested, but it is not present in the eCFR Title 10 Chapter I structure for 2026-07-02.
+The sequence around that range jumps from Part 40 to Part 50.
+
+Nearby Title 10 Chapter I parts found:
+Part 35: Medical Use of Byproduct Material
+Part 36: Licenses and Radiation Safety Requirements for Irradiators
+Part 37: Physical Protection of Category 1 and Category 2 Quantities of Radioactive Material
+Part 39: Licenses and Radiation Safety Requirements for Well Logging
+Part 40: Domestic Licensing of Source Material
+Part 50: Domestic Licensing of Production and Utilization Facilities
+Part 51: Environmental Protection Regulations for Domestic Licensing and Related Regulatory Functions
+Part 52: Licenses, Certifications, and Approvals for Nuclear Power Plants
+Part 53: Risk-Informed, Technology-Inclusive Regulatory Framework for Commercial Nuclear Plants
+Part 54: Requirements for Renewal of Operating Licenses for Nuclear Power Plants
+Part 55: Operators' Licenses
+Part 60: Disposal of High-Level Radioactive Wastes in Geologic Repositories
+Part 61: Licensing Requirements for Land Disposal of Radioactive Waste
+Part 62: Criteria and Procedures for Emergency Access to Non-Federal and Regional Low-Level Waste Disposal Facilities
+Part 63: Disposal of High-Level Radioactive Wastes in a Geologic Repository at Yucca Mountain, Nevada
+Part 70: Domestic Licensing of Special Nuclear Material
+Part 71: Packaging and Transportation of Radioactive Material
+Part 72: Licensing Requirements for the Independent Storage of Spent Nuclear Fuel, High-Level Radioactive Waste, and Reactor-Related Greater Than Class C Waste
+Part 73: Physical Protection of Plants and Materials
+Part 74: Material Control and Accounting of Special Nuclear Material
+Part 75: Safeguards on Nuclear Material—Implementation of Safeguards Agreements Between the United States and the International Atomic Energy Agency
+Part 76: Certification of Gaseous Diffusion Plants
