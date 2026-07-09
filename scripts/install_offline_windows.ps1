@@ -39,4 +39,4 @@ if ($RunTests) {
 
 Write-Host "Offline setup complete. Activate with:"
 Write-Host ".\.venv-win\Scripts\Activate.ps1"
-Write-Host "Then try: opsdoc-search stats data\knowledge-bge.db"
+Write-Host "Then try: opsdoc-search-cli stats data\knowledge-bge.db"

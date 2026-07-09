@@ -10,6 +10,8 @@ from rich.table import Table
 
 from .db import connect, init_db
 from .embed import build_embedding_provider
+from .evaluate import evaluate_retrieval
+from .finetune import DEFAULT_BATCH_SIZE, DEFAULT_EPOCHS, fine_tune_sentence_transformer, load_training_pairs
 from .ingest import ingest_path
 from .search import hybrid_search, keyword_search, vector_search
 
@@ -78,7 +80,7 @@ def _validate_embedding_index(conn, *, expected_model: str, expected_dim: int) -
         )
         raise typer.BadParameter(
             f"Embedding mismatch: local search uses {expected_model} ({expected_dim} dim), "
-            f"but the index contains {indexed}. Rebuild the database with `opsdoc-search ingest` "
+            f"but the index contains {indexed}. Rebuild the database with `opsdoc-search-cli ingest` "
             "so indexed chunks use the bundled local model."
         )
 
@@ -200,6 +202,91 @@ def stats(
             str(row["chunks"]),
         )
     console.print(model_table)
+
+
+@app.command()
+def finetune(
+    training_jsonl: Path,
+    output_model: Path,
+    base_model: Path = typer.Option(
+        Path("models/bge-small-en-v1.5"),
+        "--base-model",
+        help="Local sentence-transformers model directory to fine-tune.",
+    ),
+    epochs: int = typer.Option(DEFAULT_EPOCHS, min=1, help="Fine-tuning epochs."),
+    batch_size: int = typer.Option(DEFAULT_BATCH_SIZE, min=1, help="Training batch size."),
+    output_format: OutputFormat = typer.Option(
+        OutputFormat.table,
+        "--format",
+        help="Output format.",
+    ),
+) -> None:
+    """Fine-tune the local embedding model from query/positive JSONL pairs."""
+    pairs = load_training_pairs(training_jsonl)
+    summary = fine_tune_sentence_transformer(
+        base_model=base_model,
+        output_model=output_model,
+        pairs=pairs,
+        epochs=epochs,
+        batch_size=batch_size,
+    )
+
+    if output_format == OutputFormat.json:
+        typer.echo(json.dumps(summary, indent=2))
+        return
+
+    table = Table(title="Fine-tuning complete")
+    table.add_column("Metric")
+    table.add_column("Value")
+    table.add_row("Base model", str(summary["base_model"]))
+    table.add_row("Output model", str(summary["output_model"]))
+    table.add_row("Training pairs", str(summary["training_pairs"]))
+    table.add_row("Epochs", str(summary["epochs"]))
+    table.add_row("Batch size", str(summary["batch_size"]))
+    console.print(table)
+
+
+@app.command()
+def evaluate(
+    db_path: Path,
+    evaluation_jsonl: Path,
+    model: Path = typer.Option(
+        Path("models/bge-small-en-v1.5"),
+        "--model",
+        help="Local sentence-transformers model directory to evaluate against the corpus.",
+    ),
+    k_values: list[int] = typer.Option(
+        [1, 5, 10],
+        "--k",
+        min=1,
+        help="Top-k cutoff to report. Repeat for multiple cutoffs.",
+    ),
+    output_format: OutputFormat = typer.Option(
+        OutputFormat.table,
+        "--format",
+        help="Output format.",
+    ),
+) -> None:
+    """Evaluate top-k retrieval for a model without replacing the indexed model."""
+    pairs = load_training_pairs(evaluation_jsonl)
+    embedder = build_embedding_provider(model=model)
+    with connect(db_path) as conn:
+        summary = evaluate_retrieval(conn, pairs, embedder=embedder, k_values=k_values)
+
+    if output_format == OutputFormat.json:
+        typer.echo(json.dumps(summary, indent=2))
+        return
+
+    table = Table(title=f"Retrieval evaluation: {model}")
+    table.add_column("Metric")
+    table.add_column("Value", justify="right")
+    table.add_row("Model", str(summary["model"]))
+    table.add_row("Embedding dim", str(summary["embedding_dim"]))
+    table.add_row("Evaluation queries", str(summary["evaluated_queries"]))
+    table.add_row("Corpus chunks", str(summary["chunk_count"]))
+    for metric, value in summary["metrics"].items():
+        table.add_row(metric, f"{float(value):.3f}")
+    console.print(table)
 
 
 @app.command()

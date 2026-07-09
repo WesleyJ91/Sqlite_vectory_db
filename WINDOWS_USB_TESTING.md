@@ -55,7 +55,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ```powershell
 python -m pytest -q
-opsdoc-search stats data\knowledge-bge.db
+opsdoc-search-cli stats data\knowledge-bge.db
 ```
 
 ## Try searches
@@ -63,13 +63,13 @@ opsdoc-search stats data\knowledge-bge.db
 Keyword search does not load the embedding model:
 
 ```powershell
-opsdoc-search search data\knowledge-bge.db "material control and accounting records" --mode keyword
+opsdoc-search-cli search data\knowledge-bge.db "material control and accounting records" --mode keyword
 ```
 
 Hybrid search uses the bundled local model:
 
 ```powershell
-opsdoc-search search data\knowledge-bge.db "material control and accounting records" --mode hybrid
+opsdoc-search-cli search data\knowledge-bge.db "material control and accounting records" --mode hybrid
 ```
 
 The project does not use online embedding APIs. Vector and hybrid search expect the local model directory to remain at `models\bge-small-en-v1.5` relative to the project folder.
